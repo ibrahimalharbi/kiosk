@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title> Presentation & Animation</title>
+  <style>
+    :root {
+      --brand-black: #262324;
+      --brand-grey-dark: #5f6062;
+      --brand-grey-light: #c4c6c8;
+      --brand-gold: #c49753;
+      --page-bg: #efefef;
+      --card-bg: #f7f7f7;
+      --line: #2f2b2c;
+      --text-main: #262324;
+      --text-soft: #66686b;
+      --shadow: 0 14px 34px rgba(38, 35, 36, 0.10);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--page-bg);
+      color: var(--text-main);
+      overflow: hidden;
+      font-family: "Bahij Jannat", "Bahij TheSansArabic", Tahoma, "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at top right, rgba(196,151,83,0.08), transparent 30%),
+        linear-gradient(to bottom, rgba(255,255,255,0.28), rgba(255,255,255,0));
+    }
+
+    .topbar {
+      padding: 26px 34px 18px;
+      display: grid;
+      grid-template-columns: minmax(260px, 420px) 1fr auto;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: 0.6px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--brand-black);
+    }
+
+    .brand-title p {
+      margin: 8px 0 0;
+      font-size: 15px;
+      line-height: 1.35;
+      color: var(--brand-black);
+      text-transform: uppercase;
+    }
+
+    .top-line {
+      height: 0;
+      border-top: 5px solid var(--line);
+      margin-top: 8px;
+      opacity: 0.95;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      background: var(--brand-black);
+      color: #fff;
+      transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 8px 18px rgba(38, 35, 36, 0.12);
+      white-space: nowrap;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    button.alt { background: var(--brand-grey-dark); }
+    button.active {
+      background: var(--brand-gold);
+      color: #fff;
+    }
+
+    .layout-wrap {
+      flex: 1;
+      min-height: 0;
+      padding: 0 34px 28px;
+    }
+
+    .layout {
+      height: 100%;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 22px;
+    }
+
+    .layout.presentation-only,
+    .layout.video-only {
+      grid-template-columns: 1fr;
+    }
+
+    .layout.presentation-only .video-panel,
+    .layout.video-only .presentation-panel {
+      display: none;
+    }
+
+    .panel {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: rgba(247, 247, 247, 0.95);
+      border: 1px solid rgba(95, 96, 98, 0.18);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(4px);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid rgba(95, 96, 98, 0.18);
+      background: linear-gradient(to right, rgba(255,255,255,0.82), rgba(196,151,83,0.08));
+    }
+
+    .panel-heading {
+      min-width: 0;
+    }
+
+    .panel-kicker {
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--brand-gold);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.1;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--brand-black);
+    }
+
+    .panel-sub {
+      margin: 8px 0 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text-soft);
+      word-break: break-word;
+    }
+
+    .badge {
+      align-self: center;
+      min-width: 54px;
+      height: 54px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brand-gold);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 10px 18px rgba(196,151,83,0.25);
+    }
+
+    .panel-content {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      background: #ddd;
+    }
+
+    object,
+    iframe,
+    video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+    }
+
+    .footer-note {
+      padding: 13px 22px 18px;
+      border-top: 1px solid rgba(95, 96, 98, 0.18);
+      color: var(--text-soft);
+      font-size: 12px;
+      line-height: 1.5;
+      background: rgba(255,255,255,0.55);
+    }
+
+    .fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #ececec, #dadada);
+      color: var(--brand-black);
+      font-weight: 600;
+    }
+
+    .legend {
+      display: flex;
+      gap: 0;
+      margin-top: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(95,96,98,0.18);
+    }
+
+    .legend span {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .legend .a { background: var(--brand-black); }
+    .legend .b { background: var(--brand-grey-dark); }
+    .legend .c { background: var(--brand-grey-light); color: var(--brand-black); }
+    .legend .d { background: var(--brand-gold); }
+
+    @media (max-width: 1180px) {
+      .topbar {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        align-items: flex-start;
+      }
+
+      .button-row {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 980px) {
+      html, body {
+        overflow: auto;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(320px, 1fr) minmax(320px, 1fr);
+      }
+
+      .layout.presentation-only,
+      .layout.video-only {
+        grid-template-rows: 1fr;
+      }
+
+      .topbar {
+        padding: 22px 20px 14px;
+      }
+
+      .layout-wrap {
+        padding: 0 20px 20px;
+      }
+
+      .panel-title {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-title">
+      <h1>IT Board Presentation</h1>
+      <p>TEXT &amp; </p>
+    </div>
+
+    <div class="top-line" aria-hidden="true"></div>
+
+    <div class="controls">
+      <div class="button-row">
+        <button id="splitBtn" class="active" onclick="setMode('split')">Split View</button>
+        <button id="presentationBtn" class="alt" onclick="setMode('presentation-only')">Presentation Only</button>
+        <button id="videoBtn" class="alt" onclick="setMode('video-only')">Video Only</button>
+      </div>
+      <div class="button-row">
+        <button onclick="toggleFullscreen()">Fullscreen</button>
+        <button class="alt" onclick="reloadMedia()">Reload</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout-wrap">
+    <main id="layout" class="layout">
+      <section class="panel presentation-panel">
+        <div class="panel-header">
+          <div class="panel-heading">
+            <div class="panel-kicker"> &amp; Presentation</div>
+            <h2 class="panel-title">Board Deck</h2>
+            <p class="panel-sub">TEXT</p>
+          </div>
+          <div class="badge">GSL</div>
+        </div>
+        <div class="panel-content">
+          <iframe id="presentationFrame" src="https://docs.google.com/presentation/d/1r8oIyDfk-Wg-nKlqsgACU0ZvrFb6BtXiYp64VX-o4wk/preview?rm=minimal" title="Board Presentation" allowfullscreen></iframe>
+          <div id="presentationFallback" class="fallback">
+            Google Slides could not load inside this browser session.<br /><br />
+            <button onclick="openPresentationLink()">Open Presentation</button>
+          </div>
+        </div>
+        <div class="footer-note">
+          
+          <br />Presentation source: Google Slides embed with direct-open fallback.
+          <div class="legend" aria-hidden="true">
+            <span class="a"></span>
+            <span class="b"></span>
+            <span class="c"></span>
+            <span class="d"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel video-panel">
+        <div class="panel-header">
+          <div class="panel-heading">
+            <div class="panel-kicker">Brand Colours &amp; Motion</div>
+            <h2 class="panel-title">Animation Video</h2>
+            <p class="panel-sub">Autoplay, muted, loop · 13814694_3840_2160_100fps.mp4</p>
+          </div>
+          <div class="badge">MP4</div>
+        </div>
+        <div class="panel-content">
+          <video id="animationVideo" controls autoplay muted loop playsinline>
+            <source src="13814694_3840_2160_100fps.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="footer-note">
+          Theme adapted to a light luxury brand style using the supplied color guide and typography sample.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const layout = document.getElementById('layout');
+    const splitBtn = document.getElementById('splitBtn');
+    const presentationBtn = document.getElementById('presentationBtn');
+    const videoBtn = document.getElementById('videoBtn');
+
+    function refreshButtons(mode) {
+      splitBtn.classList.remove('active');
+      presentationBtn.classList.remove('active');
+      videoBtn.classList.remove('active');
+
+      splitBtn.classList.add('alt');
+      presentationBtn.classList.add('alt');
+      videoBtn.classList.add('alt');
+
+      if (mode === 'presentation-only') {
+        presentationBtn.classList.add('active');
+        presentationBtn.classList.remove('alt');
+      } else if (mode === 'video-only') {
+        videoBtn.classList.add('active');
+        videoBtn.classList.remove('alt');
+      } else {
+        splitBtn.classList.add('active');
+        splitBtn.classList.remove('alt');
+      }
+    }
+
+    function setMode(mode) {
+      layout.className = 'layout';
+      if (mode === 'presentation-only') {
+        layout.classList.add('presentation-only');
+      } else if (mode === 'video-only') {
+        layout.classList.add('video-only');
+      }
+      refreshButtons(mode);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    function reloadMedia() {
+      const frame = document.getElementById('presentationFrame');
+      const video = document.getElementById('animationVideo');
+      if (frame) {
+        const current = frame.src;
+        frame.src = 'about:blank';
+        setTimeout(() => { frame.src = current; }, 50);
+      }
+      if (video) {
+        video.load();
+        video.play().catch(() => {});
+      }
+    }
+
+    function openPresentationLink() {
+      window.open('https://docs.google.com/presentation/d/1r8oIyDfk-Wg-nKlqsgACU0ZvrFb6BtXiYp64VX-o4wk/edit?usp=sharing', '_blank');
+    }
+
+    window.addEventListener('load', () => {
+      const frame = document.getElementById('presentationFrame');
+      const fallback = document.getElementById('presentationFallback');
+      setTimeout(() => {
+        try {
+          if (!frame || !frame.src) {
+            fallback.style.display = 'flex';
+          }
+        } catch (_) {
+          fallback.style.display = 'flex';
+        }
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
